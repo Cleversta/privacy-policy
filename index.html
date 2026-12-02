@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="How KeepMemo handles your data: private by default, stored on your device, with optional encrypted backup and chat." />
+  <link rel="canonical" href="https://cleversta.github.io/privacy-policy/" />
   <title>Privacy Policy — KeepMemo</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,6 +40,7 @@
       margin: 36px 0 10px;
     }
     p, li { font-size: 0.92rem; color: #6B6258; }
+    p + p, ul + p, p + ul { margin-top: 10px; }
     ul { padding-left: 20px; margin-top: 6px; }
     li { margin-bottom: 8px; }
     a { color: #B07A5B; text-decoration: none; }
@@ -55,158 +58,112 @@
 <body>
   <header>
     <h1>KeepMemo</h1>
-    <p>Privacy Policy — Last updated: August 2026</p>
+    <p>Privacy Policy — Last updated: December 3, 2026</p>
   </header>
 
   <h2>Overview</h2>
-  <p>
-    KeepMemo is a personal relationship memory app. Your privacy is our highest priority.
-  </p>
-  <p style="margin-top:10px;">
-    By default, everything you enter stays on your device. We do not run KeepMemo servers
-    that collect your memories, and we do not sell or share your personal data with
-    advertisers or data brokers.
-  </p>
-  <p style="margin-top:10px;">
-    Some features are optional and only run when you turn them on: local backups,
-    Google Drive sync to <strong>your own</strong> Google account, contact import, and
-    notifications.
-  </p>
-
+  <p>KeepMemo is a personal relationship memory app. Your privacy is our highest priority.</p>
+  <p>By default, the personal content you enter stays on your device. We do not run our own servers that collect your memories, and we do not sell or share your personal data with advertisers or data brokers.</p>
+  <p>Some features are optional and use the internet only when you choose them: private chat, publishing online date invitations, requesting public stories or poems, and Google Drive backup. Contact import, local backups, and reminders are also optional. Those are explained below.</p>
   <h2>Who We Are</h2>
-  <p>
-    KeepMemo is developed independently. Privacy questions:
-    <a href="mailto:cleverstar02@gmail.com">cleverstar02@gmail.com</a>
-  </p>
-
+  <p>KeepMemo is developed independently. For privacy questions, contact:</p>
+  <p><a href="mailto:cleverstar02@gmail.com">cleverstar02@gmail.com</a></p>
   <h2>What Data Is Stored on Your Device</h2>
   <p>KeepMemo stores the following information locally on your phone:</p>
   <ul>
-    <li>People profiles — names, photos, relationship type, birthdays, important dates, notes, favorites, and contact details you add</li>
-    <li>Memories — text, photos, videos, voice recordings, tags, and linked people</li>
+    <li>People profiles — names, photos, relationship type, birthdays, important dates, notes, favorites, personality fields, and contact details you add</li>
+    <li>Memories — text, photos, videos, voice recordings, tags, and people linked to them</li>
     <li>Journal entries — text, mood, and linked people</li>
     <li>Plans and reminders — titles, dates, steps, and notification preferences</li>
     <li>Gift history — gifts given or received and related notes</li>
+    <li>Date invitations — drafts and received or sent invitation records saved locally; publishing an online invitation link is an optional exception described below</li>
+    <li>Future Capsules and Warm Space reflections — private notes stored locally; capsules and Warm Space notes can be included in encrypted backups</li>
+    <li>Chat history and conversation links — kept in a separate encrypted local store; included in encrypted backup files when you create or enable a backup, together with the photos, voice notes and videos saved from your chats. MLS session keys stay in device secure storage and are not backed up</li>
     <li>App settings — theme, notification times, lock preferences, backup preferences</li>
-    <li>App lock security data — a hashed PIN and optional hashed security answer (not the raw PIN or answer)</li>
+    <li>Security data for app lock — a hashed PIN and optional hashed security-answer (not the raw PIN or answer)</li>
   </ul>
-  <p style="margin-top:10px;">
-    This data remains on your device unless you choose to export a backup or enable Google Drive sync.
-  </p>
-
+  <p>This data remains on your device unless you choose to share specific content in chat, publish an online date invitation, export a backup, or approve automatic Google Drive backup. After you approve it and set a backup passphrase, Google sign-in starts encrypted Drive backup. Requesting public stories does not send this personal content to Firebase.</p>
   <h2>Data That Does Not Leave Your Device by Default</h2>
-  <p>
-    We do not operate a KeepMemo cloud account for your content. We do not upload your
-    people, memories, journal entries, photos, or voice notes to our servers.
-  </p>
-  <p style="margin-top:10px;">
-    There is no advertising SDK, no analytics SDK, and no crash-reporting SDK that sends
-    usage data about you to third parties for tracking or ads.
-  </p>
-
+  <p>KeepMemo does not upload your people profiles, journal entries, memories, photos, voice notes, Future Capsules, or Warm Space notes by default. Google sign-in can automatically upload an encrypted copy to your own Drive after you approve backup and set a passphrase. Chat sends only messages or items you explicitly choose to share, plus temporary availability metadata if you turn that on and, if you have Warm Mark, the tier you show. Online date invitations are sent only when you choose to publish a link.</p>
+  <p>There is no advertising SDK, no analytics SDK, and no crash-reporting SDK that sends usage data about you to third parties for tracking or ads.</p>
+  <h2>Optional: One-to-One Chat and Invites</h2>
+  <p>If you choose Chat from a person profile, KeepMemo uses Google sign-in to create a Firebase chat identity; it does not require a phone number. Invite links and QR codes contain a random one-use code and expire after three days. After acceptance, Firebase temporarily stores a public MLS key package and Welcome message so both devices can establish a chat session; the invite record is deleted after the recipient joins. These records do not include your private profile name, photo, notes, or memories. The recipient accepts and chooses a local profile on their own device.</p>
+  <p>Chat history and the local link between a conversation and your private profile are kept in a separate AES-encrypted Hive store. Encrypted KeepMemo backup files include these local chat records and links, and the chat photos, voice notes and videos saved on this phone. MLS signing material and the MLS group database key stay in device secure storage, and the MLS group database itself is not included in backups. After reinstalling or moving to a new device, a restored conversation can show its saved history but needs approval from the other participant before the replacement device can continue the encrypted chat. The recovery request temporarily stores a public MLS key package and, after approval, a Welcome message in that conversation. A request cannot be approved after seven days; its record is deleted after joining, declining, or when someone opens the chat after it expires. These records do not contain message text. Messages still waiting on Firebase from the old session may not be readable. Disconnecting a chat deletes its local history and MLS state on this phone; the other phone does the same when it reconnects.</p>
+  <p>When you send a chat message, place link, or date invitation in KeepMemo chat, KeepMemo encrypts it on your device with the MLS group session before storing the ciphertext in Firebase Cloud Firestore. The recipient decrypts it on their device and saves it locally before a small delivery acknowledgement is written. The sender removes the delivery copy after receiving that acknowledgement. Ciphertext may remain if either person does not come online. If you own Warm Mark and have not hidden it, each message you send also carries a small number for the Warm Mark you show (Leaf, Bloom or Golden Lantern) and, when you send a Golden Lantern effect, the effect’s name (petals, glow or lanterns). These two fields sit beside the encrypted message and are not encrypted; they let the other person’s app show your Keeper title, seal and message style, and they never contain message text. Turning on Hide Warm Mark stops them. Warm Mark stickers travel inside the encrypted message, like text. Date invitations sent in chat bypass the online invitation service; their details travel only inside the encrypted chat message. If you choose Create an online invitation link or Copy link, the invitation details are published to the separate Supabase invitation service and remain there until you delete the invitation or your reply is delivered back to your device; unanswered copies are removed by the three-day cleanup policy. Disconnecting permanently revokes the chat connection and attempts to remove queued message copies. The connection record, including the two Firebase participant IDs and a revocation marker, remains in Firestore to prevent the old connection from being used again. Active status is off by default and its per-person setting is stored in encrypted local Hive. When enabled, a temporary available flag and timestamp are stored in Realtime Database while the Conversations page or an individual chat screen is open; it is cleared when you leave those screens, turn the setting off, background the app, or disconnect. Firebase participant IDs are kept in Realtime Database for an active connection so the rules can restrict status access to that pair, and are removed when the connection is revoked. Firebase also processes message timing, ciphertext size, and standard network information. Message encryption is an early prototype; identity verification and testing are not complete, so do not use chat for sensitive information yet.</p>
+  <p>Chat notifications are optional and can be enabled for a chat. When enabled, KeepMemo stores this installation’s notification token with that chat connection and sends a generic Firebase Cloud Messaging alert when a new message arrives. The push alert does not include message text or place details. Firebase processes the notification request and standard delivery information. Presence is separate: it is shared only when you enable it and use the Conversations page or an individual chat screen.</p>
+  <h2>Optional: Online Date Invitations</h2>
+  <p>Date invitation drafts and replies are saved locally. If you choose to publish or copy an online invitation link, the invitation details you entered (such as the recipient name, message, occasion, venue, date choices, and activities) are sent to KeepMemo’s Supabase invitation service so the recipient can view and reply in a browser. The service stores protected invitation tokens to let you retrieve and delete the invitation. It does not receive your people list, memories, or journal.</p>
+  <p>The online copy is deleted when you delete the invitation or when your app receives and acknowledges a reply. Unanswered invitations are removed by the service’s three-day cleanup policy. A date invitation sent directly inside KeepMemo chat is different: it travels as part of the encrypted chat message and is not published to Supabase.</p>
+  <h2>Optional: Little Discoveries Stories</h2>
+  <p>The built-in starter stories are available offline. If you tap Get new stories, KeepMemo sends a request to Firebase Cloud Firestore for published public articles and saves the returned articles on your device for offline reading. The request does not include your people, memories, journal entries, photos, contacts, or bookmarks. Bookmarks remain on your device.</p>
+  <p>Firebase processes the request to provide the story service. The Firestore SDK sends its Firebase user-agent, which includes device platform and SDK information. Google may also process standard network and service information, such as the IP address used to make the request, to operate and protect Firebase. Firebase does not receive your personal KeepMemo content through this story request. See firebase.google.com/support/privacy.</p>
+  <p>This network request happens only when you choose to get new stories. No Firebase account or analytics feature is used for this feature.</p>
+  <h2>Optional: Little Poems</h2>
+  <p>The built-in classic poems are available offline. If you tap Get new poems, KeepMemo requests published poem text and related reading information from Firebase Cloud Firestore and saves it on your device. The request does not include your people, memories, journal entries, photos, contacts, or bookmarks. Bookmarks remain on your device. Firebase may process standard service and connection information to provide and protect the service. This happens only when you request new poems.</p>
+  <h2>Optional: Classic Stories</h2>
+  <p>The built-in short retellings are available offline. If you tap Get new stories in Classic Stories, KeepMemo requests published reading text and related information from Firebase Cloud Firestore and saves it on your device. The request does not include your people, memories, journal entries, photos, contacts, or bookmarks. Bookmarks remain on your device. Firebase may process standard service and connection information to provide and protect the service. This happens only when you request new stories.</p>
   <h2>Optional: Local Backup Export / Import</h2>
-  <p>
-    You can export a backup file from Settings. That file may contain your people, memories,
-    journal entries, plans, gifts, photos, and voice recordings.
-  </p>
-  <p style="margin-top:10px;">
-    Backup files are currently <strong>unencrypted</strong>. Anyone who obtains the file can
-    read its contents. You are responsible for storing export files safely.
-  </p>
-  <p style="margin-top:10px;">
-    KeepMemo does not upload local export files unless you also enable Google Drive sync
-    as described below.
-  </p>
-
-  <h2>Optional: Google Drive Sync</h2>
-  <p>
-    If you enable Google Drive sync in Settings, you sign in with your Google account.
-    KeepMemo then uploads a backup of your app data to <strong>your own Google Drive</strong>,
-    using Google’s Drive API with the limited <code>drive.file</code> scope (files created by this app).
-  </p>
+  <p>You can export a backup file from Settings. It can contain people, memories, journal entries, plans, gifts, date invitations, Future Capsules, Warm Space notes, local chat history with its photos, voice notes and videos, and attached media.</p>
+  <p>Backup files are encrypted with AES-GCM using a passphrase you choose. KeepMemo stores that passphrase in secure device storage for automatic backups and Drive sync. You need the same passphrase to restore on another device; if you forget it, the backup cannot be recovered. KeepMemo no longer restores older unencrypted backup files. Copies you previously saved outside the app are not deleted by KeepMemo.</p>
+  <p>KeepMemo does not upload local export files unless you also use Google Drive sync as described below.</p>
+  <h2>Automatic Google Drive Backup</h2>
+  <p>The first time Google sign-in would use Drive backup, KeepMemo explains what will be stored and asks for your approval. After approval and passphrase setup, Google sign-in automatically starts encrypted Drive backup. If no passphrase is set, KeepMemo asks you to choose one for a first backup or enter the existing one to restore. Restored data is not re-uploaded immediately; automatic backup resumes when the app opens and about once a day in the background. Android may defer background work. KeepMemo uses Google Drive’s limited drive.file scope (files created by KeepMemo).</p>
+  <p>What this means:</p>
   <ul>
     <li>The backup lives in your Google account, not on a KeepMemo server</li>
+    <li>Backup contents are encrypted with your backup passphrase before upload; the passphrase is stored in this device’s secure storage and is not sent to KeepMemo</li>
+    <li>Whenever the passphrase is missing from device secure storage, including after some reinstalls, you need to enter the same passphrase to decrypt and restore the backup</li>
     <li>Google’s privacy policy and terms apply to data stored in Drive</li>
-    <li>You can turn sync off, sign out, or delete the backup file from Drive at any time</li>
-    <li>Restoring from Drive replaces the current data on this device with the Drive backup</li>
+    <li>You can sign out to stop automatic sync, or delete the backup file from Drive at any time</li>
+    <li>Restoring from Drive replaces the current data on this device with the Drive backup. KeepMemo will not automatically overwrite an existing Drive backup when local data is present.</li>
   </ul>
-  <p style="margin-top:10px;">
-    Cloud sync stays off until you explicitly enable it.
-  </p>
-
   <h2>Optional: Contact Import</h2>
-  <p>
-    You can import names and basic contact details from your device’s address book.
-    This only happens when you start the import yourself and grant the contacts permission.
-    Imported information is stored locally. We do not upload your full address book to our servers.
-  </p>
-
+  <p>You can import names and basic contact details from your device’s address book. This only happens when you start the import yourself and grant the contacts permission.</p>
+  <p>Imported information is stored locally in KeepMemo. We do not upload your full address book to our servers.</p>
   <h2>Permissions We Request</h2>
+  <p>KeepMemo may ask for the following permissions, only as needed for the feature you use:</p>
   <ul>
-    <li><strong>Photos / media</strong> — to attach images or videos to people and memories</li>
-    <li><strong>Microphone</strong> — to record voice notes attached to memories</li>
-    <li><strong>Notifications</strong> — reminders for birthdays, important dates, plans, and On This Day</li>
-    <li><strong>Contacts</strong> — only when you choose Import contacts</li>
-    <li><strong>Biometric unlock</strong> — only if you enable app lock with biometrics</li>
-    <li><strong>Exact alarms</strong> — so scheduled reminders can fire on time (on some Android versions you must allow this in system settings)</li>
-    <li><strong>Internet</strong> — for optional Google sign-in and Drive sync, and for opening links you tap</li>
-    <li><strong>Battery optimization / auto-start related access</strong> — optional prompts on some devices so background reminders are less likely to be delayed</li>
+    <li>Camera — to capture photos or videos you choose to add</li>
+    <li>Photos / media — access to your photo and video library supports automatic Past Photos memories; gallery search happens on your device. System pickers are also available when adding media.</li>
+    <li>Microphone — to record voice notes attached to memories</li>
+    <li>Notifications — to remind you about birthdays, important dates, plans, and On This Day</li>
+    <li>Contacts — only when you choose Import contacts</li>
+    <li>Biometric / fingerprint / face unlock — only if you enable app lock with biometrics</li>
+    <li>Exact alarms / reminders — so scheduled reminders can fire at the time you set (on some Android versions you must allow this in system settings)</li>
+    <li>Internet — for optional Google sign-in and Drive sync, requesting stories or poems from Firebase, encrypted chat and invites, publishing or replying to online date invitations, temporary chat availability when you turn it on, and opening links you tap</li>
+    <li>Battery optimization / auto-start related access — optional prompts on some devices so background reminders are less likely to be delayed by the system</li>
   </ul>
-
+  <p>You can deny permissions you do not need. Related features may then be limited or unavailable.</p>
   <h2>App Lock</h2>
-  <p>
-    If you enable app lock, KeepMemo stores a one-way hash of your PIN and, if set, a one-way
-    hash of your security answer. The raw PIN is not stored in plain text.
-  </p>
-  <p style="margin-top:10px;">
-    Biometric unlock uses your device’s system authentication. We do not receive or store
-    your fingerprint or face data.
-  </p>
-
+  <p>If you enable app lock, KeepMemo stores a one-way hash of your PIN and, if you set one, a one-way hash of your security answer. The raw PIN is not stored in plain text.</p>
+  <p>Biometric unlock uses your device’s system authentication. We do not receive or store your fingerprint or face data.</p>
   <h2>Insights</h2>
-  <p>
-    Insights are generated on your device using simple built-in logic and templates.
-    No cloud AI processing is used for Insights, and nothing is sent off your device for this feature.
-  </p>
-
+  <p>Insights answers prepared questions from supported local records: people, memories, journal entries, plans, gifts, and important dates. It does not read chat messages, Future Capsule notes, or online invitation content. It does not use cloud AI or download an AI model. Internet features elsewhere in KeepMemo do not send your Insights questions or local records.</p>
+  <h2>Notifications</h2>
+  <p>Reminders are scheduled on your device. Notification content may include names or event labels you entered (for example a birthday reminder).</p>
+  <p>You can change reminder times or turn features off in Settings, and you can disable notifications for KeepMemo in your system settings.</p>
+  <h2>Optional: Warm Mark</h2>
+  <p>Warm Mark is an optional one-time purchase made through Google Play. KeepMemo stays free without it. Google Play processes the payment under Google’s policies; KeepMemo does not receive your card or payment details.</p>
+  <p>The app asks Google Play which Warm Mark purchases your Google account owns. It keeps on this device which mark you hold, which mark you choose to show, when you first got it, whether you hid it, and which welcome or anniversary moments have already played. This information is not included in KeepMemo backup files; Restore purchases asks Google Play again. If you use chat, the mark you show travels with your messages as described in the chat section.</p>
+  <h2>Crash Reports</h2>
+  <p>If KeepMemo crashes or hits an error, Firebase Crashlytics sends a crash report so we can find and fix the problem. A report contains the error and where it happened in the app’s code, your device model, Android version, app version, and a random installation ID. It does not contain your people, memories, journal, photos, voice notes, chat messages, or names. Crash reports are kept by Firebase under Google’s policies.</p>
   <h2>Third-Party Services</h2>
-  <p>
-    When you use optional Google Drive sync, Google processes sign-in and Drive storage under
-    Google’s policies. Opening a phone number, email, or social link uses other apps on your
-    device. KeepMemo does not control those apps.
-  </p>
-
+  <p>When you use optional Google Drive sync, Google processes sign-in and Drive storage under Google’s policies. If you buy Warm Mark, Google Play processes the purchase under Google’s policies. Firebase Crashlytics receives crash reports. When you request public reading, Firebase processes the request and related service information. If you use chat, Firebase processes the chat account and stores invite data, connection revocation metadata, delivery acknowledgements, temporary availability data when enabled, and encrypted message copies until cleanup. Online date invitation links use KeepMemo’s Supabase service to temporarily store invitation details and replies. These services may process standard connection information such as your IP address.</p>
+  <p>Opening a phone number, email, or social link uses other apps on your device (dialer, email, browser). KeepMemo does not control those apps.</p>
   <h2>Android System Backup</h2>
-  <p>
-    KeepMemo is configured so that Android Auto Backup and device-to-device transfer do not
-    include your app data. Uninstalling is intended to leave private KeepMemo data off the next
-    install unless you previously exported a backup or enabled Drive sync yourself.
-  </p>
-
-  <h2>Children's Privacy</h2>
-  <p>
-    KeepMemo is not directed at children under 13. We do not knowingly collect personal
-    information from children under 13.
-  </p>
-
+  <p>KeepMemo is configured so that Android Auto Backup and device-to-device transfer do not include your app data. Uninstalling the app is intended to leave your private KeepMemo data off the next install or the next user of the phone, unless you previously exported a backup or enabled Drive sync yourself.</p>
+  <h2>Children&#x27;s Privacy</h2>
+  <p>KeepMemo is not directed at children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided data in the app, contact us and we will help you remove it from the device as appropriate.</p>
   <h2>Data Retention and Deletion</h2>
-  <p>
-    Local data remains on your device until you delete it in the app or uninstall KeepMemo.
-    Exported backup files remain wherever you saved them until you delete those files.
-    Google Drive backups remain in your Drive until you delete them.
-  </p>
-
+  <p>Local data remains on your device until you delete it inside the app or uninstall KeepMemo.</p>
+  <p>Exported backup files remain wherever you saved them until you delete those files.</p>
+  <p>Google Drive backups remain in your Drive until you delete them or disconnect the feature and remove the file from Drive. Stories fetched from Firebase and story bookmarks are cached locally until you clear KeepMemo’s local data or uninstall the app. Future Capsules and Warm Space notes remain local until deleted or KeepMemo is uninstalled; if present in a backup, they remain in that backup until you delete it. Delivered chat messages remain in the encrypted local chat store until you disconnect the chat, clear app data, or uninstall KeepMemo; they can be restored from a backup you enabled and can decrypt. Undelivered encrypted copies remain in Firestore until the recipient saves the message and the sender receives the acknowledgement; they may remain if either person never returns online. Online invitation copies are deleted when you delete them or acknowledge a reply, with unanswered copies removed by the three-day cleanup policy. A chat recovery request contains only a public MLS key package and temporary Welcome data, expires after seven days, and is removed when used, declined, or cleaned on a later chat open. Disconnecting the chat attempts to delete queued copies.</p>
   <h2>Changes to This Policy</h2>
-  <p>
-    If we update this policy, the new version will appear on this page and in the app.
-    Continued use after an update means you accept the revised policy.
-  </p>
-
+  <p>If we update this policy, the new version will appear in the app (and on any public URL linked from the Google Play listing). The “Last updated” date at the top will change.</p>
+  <p>Continued use of the app after an update means you accept the revised policy. If you do not agree, stop using the app and uninstall it.</p>
   <h2>Contact</h2>
-  <p>
-    Questions about this privacy policy:<br />
-    <a href="mailto:cleverstar02@gmail.com">cleverstar02@gmail.com</a>
-  </p>
+  <p>Questions about this privacy policy:</p>
+  <p><a href="mailto:cleverstar02@gmail.com">cleverstar02@gmail.com</a></p>
 
   <footer>
     &copy; 2026 KeepMemo — All rights reserved.
