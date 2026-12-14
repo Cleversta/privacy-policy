@@ -58,13 +58,13 @@
 <body>
   <header>
     <h1>KeepMemo</h1>
-    <p>Privacy Policy — Last updated: December 3, 2026</p>
+    <p>Privacy Policy — Last updated: December 14, 2026</p>
   </header>
 
   <h2>Overview</h2>
   <p>KeepMemo is a personal relationship memory app. Your privacy is our highest priority.</p>
   <p>By default, the personal content you enter stays on your device. We do not run our own servers that collect your memories, and we do not sell or share your personal data with advertisers or data brokers.</p>
-  <p>Some features are optional and use the internet only when you choose them: private chat, publishing online date invitations, requesting public stories or poems, and Google Drive backup. Contact import, local backups, and reminders are also optional. Those are explained below.</p>
+  <p>Some features are optional and use the internet only when you choose them: private chat, publishing online date invitations, Birthday together pages, requesting public stories or poems, and Google Drive backup. Contact import, local backups, and reminders are also optional. Those are explained below.</p>
   <h2>Who We Are</h2>
   <p>KeepMemo is developed independently. For privacy questions, contact:</p>
   <p><a href="mailto:cleverstar02@gmail.com">cleverstar02@gmail.com</a></p>
@@ -94,6 +94,10 @@
   <h2>Optional: Online Date Invitations</h2>
   <p>Date invitation drafts and replies are saved locally. If you choose to publish or copy an online invitation link, the invitation details you entered (such as the recipient name, message, occasion, venue, date choices, and activities) are sent to KeepMemo’s Supabase invitation service so the recipient can view and reply in a browser. The service stores protected invitation tokens to let you retrieve and delete the invitation. It does not receive your people list, memories, or journal.</p>
   <p>The online copy is deleted when you delete the invitation or when your app receives and acknowledges a reply. Unanswered invitations are removed by the service’s three-day cleanup policy. A date invitation sent directly inside KeepMemo chat is different: it travels as part of the encrypted chat message and is not published to Supabase.</p>
+
+  <h2>Optional: Birthday Together</h2>
+  <p>If you start a Birthday together page for someone, KeepMemo sends that person’s name, their next birthday date, your first name and the optional line you write to KeepMemo’s Supabase service. Friends you send the link to can add their name, a few words and a photo in a browser; you can add yours from the app. These are stored on the service, not end-to-end encrypted, so that people without the app can add and view them. Anyone with the add link can add to the page, and anyone with the birthday link can view it from the day before the birthday. The service stores only hashed versions of the link tokens.</p>
+  <p>You can remove an entry or delete the whole page from the app at any time. Every page and everything on it is deleted automatically 30 days after the birthday. If you keep the entries as memories, they are saved on your device like your other memories. The service does not receive your people list, memories, or journal.</p>
   <h2>Optional: Little Discoveries Stories</h2>
   <p>The built-in starter stories are available offline. If you tap Get new stories, KeepMemo sends a request to Firebase Cloud Firestore for published public articles and saves the returned articles on your device for offline reading. The request does not include your people, memories, journal entries, photos, contacts, or bookmarks. Bookmarks remain on your device.</p>
   <p>Firebase processes the request to provide the story service. The Firestore SDK sends its Firebase user-agent, which includes device platform and SDK information. Google may also process standard network and service information, such as the IP address used to make the request, to operate and protect Firebase. Firebase does not receive your personal KeepMemo content through this story request. See firebase.google.com/support/privacy.</p>
@@ -130,7 +134,7 @@
     <li>Contacts — only when you choose Import contacts</li>
     <li>Biometric / fingerprint / face unlock — only if you enable app lock with biometrics</li>
     <li>Exact alarms / reminders — so scheduled reminders can fire at the time you set (on some Android versions you must allow this in system settings)</li>
-    <li>Internet — for optional Google sign-in and Drive sync, requesting stories or poems from Firebase, encrypted chat and invites, publishing or replying to online date invitations, temporary chat availability when you turn it on, and opening links you tap</li>
+    <li>Internet — for optional Google sign-in and Drive sync, requesting stories or poems from Firebase, encrypted chat and invites, publishing or replying to online date invitations, Birthday together pages, temporary chat availability when you turn it on, and opening links you tap</li>
     <li>Battery optimization / auto-start related access — optional prompts on some devices so background reminders are less likely to be delayed by the system</li>
   </ul>
   <p>You can deny permissions you do not need. Related features may then be limited or unavailable.</p>
